@@ -17,7 +17,6 @@ use JeffersonGoncalves\Filament\WhatsappWidget\Tests\Fixtures\TestPanelProvider;
 use JeffersonGoncalves\Filament\WhatsappWidget\WhatsappWidgetServiceProvider;
 use Livewire\LivewireServiceProvider;
 use Orchestra\Testbench\TestCase as Orchestra;
-use RyanChandler\BladeCaptureDirective\BladeCaptureDirectiveServiceProvider;
 
 class TestCase extends Orchestra
 {
@@ -29,7 +28,6 @@ class TestCase extends Orchestra
         // Filament 4+ ships the schema test helpers in the Schemas provider; Filament 3 views need @capture.
         $versionSpecific = array_values(array_filter([
             SchemasServiceProvider::class,
-            BladeCaptureDirectiveServiceProvider::class,
         ], 'class_exists'));
 
         return [
